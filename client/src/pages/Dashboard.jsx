@@ -24,7 +24,7 @@ function Dashboard() {
                 API.get("/requests", config)
             ]);
 
-            setProfile(profileRes.data.profile || profileRes.data);
+            setProfile(profileRes.data.user);
             setMatches(matchesRes.data.matches || []);
             setRequests(requestsRes.data.requests || []);
         } catch (err) {
