@@ -1,0 +1,150 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5fb;
+    color: #252b42;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #536dfe, #8e54e9);
+}
+
+.auth-card {
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 420px;
+    box-shadow: 0 10px 35px #252b4230;
+}
+
+.auth-card h1 {
+    color: #536dfe;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.auth-card p {
+    text-align: center;
+    color: #687087;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d8dce8;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    background: #536dfe;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4056d6;
+}
+
+.auth-card button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.auth-card a {
+    color: #536dfe;
+}
+
+.error {
+    color: #d93025 !important;
+}
+
+.dashboard {
+    max-width: 1200px;
+    margin: auto;
+    padding: 24px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+}
+
+.topbar h1 {
+    color: #536dfe;
+}
+
+.welcome {
+    margin: 25px 0;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #252b4210;
+}
+
+.panel h2 {
+    color: #536dfe;
+}
+
+.item {
+    padding: 15px;
+    margin: 12px 0;
+    background: #f5f6fc;
+    border-radius: 10px;
+}
+
+.match-type {
+    color: #16834b;
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+}
+
+.reject {
+    background: #dc4545;
+}
+
+.reject:hover {
+    background: #bd3030;
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        padding: 12px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+}
