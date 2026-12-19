@@ -6,12 +6,34 @@ const jwt = require("jsonwebtoken");
 // REGISTER STUDENT
 const registerUser = async (req, res) => {
     try {
-        const { name, email, password, college } = req.body;
+        const { password, college } = req.body;
+        const name = typeof req.body.name === "string"
+            ? req.body.name.trim()
+            : "";
+        const email = typeof req.body.email === "string"
+            ? req.body.email.trim().toLowerCase()
+            : "";
 
         // Check required fields
         if (!name || !email || !password) {
             return res.status(400).json({
                 message: "Name, email and password are required"
+            });
+        }
+
+        // Validate email format
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailRegex.test(email)) {
+            return res.status(400).json({
+                message: "Please provide a valid email address"
+            });
+        }
+
+        // Enforce password length before hashing
+        if (typeof password !== "string" || password.length < 6) {
+            return res.status(400).json({
+                message: "Password must be at least 6 characters"
             });
         }
 
@@ -46,6 +68,12 @@ const registerUser = async (req, res) => {
         });
 
     } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "Email is already registered"
+            });
+        }
+
         res.status(500).json({
             message: "Registration failed",
             error: error.message
